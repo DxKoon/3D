@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{% for item in site.static_files %}
+{% assign folder = item.path | slice: 0, 8 %}
+{% assign ext = item.extname | downcase %}
+{% if folder == '/models/' %}
+{% if ext == '.stl' or ext == '.glb' %}
+{{ item.path | jsonify }},
+{% endif %}
+{% endif %}
+{% endfor %}
+null]
